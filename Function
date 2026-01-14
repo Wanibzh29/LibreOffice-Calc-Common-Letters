@@ -1,0 +1,38 @@
+Function LettresCommunes(mot1 As Variant, mot2 As Variant) As String
+    Dim i As Integer, j As Integer
+    Dim sMot1 As String, sMot2 As String
+    Dim lettres As String
+    Dim used() As Boolean
+    
+    ' Conversion en chaînes et traitement des valeurs vides
+    If IsNull(mot1) Or IsEmpty(mot1) Then sMot1 = "" Else sMot1 = CStr(mot1)
+    If IsNull(mot2) Or IsEmpty(mot2) Then sMot2 = "" Else sMot2 = CStr(mot2)
+    
+    ' Supprimer caractères non-alphanumériques
+    Dim filteredMot1 As String, filteredMot2 As String
+    filteredMot1 = ""
+    filteredMot2 = ""
+    For i = 1 To Len(sMot1)
+        If Mid(sMot1, i, 1) Like "[A-Za-z0-9]" Then filteredMot1 = filteredMot1 & Mid(sMot1, i, 1)
+    Next i
+    For i = 1 To Len(sMot2)
+        If Mid(sMot2, i, 1) Like "[A-Za-z0-9]" Then filteredMot2 = filteredMot2 & Mid(sMot2, i, 1)
+    Next i
+    
+    ' Lettres communes dans l'ordre du premier mot
+    lettres = ""
+    ReDim used(1 To Len(filteredMot2))
+    For i = 1 To Len(filteredMot1)
+        Dim lettre1 As String
+        lettre1 = Mid(filteredMot1, i, 1)
+        For j = 1 To Len(filteredMot2)
+            If Not used(j) And Mid(filteredMot2, j, 1) = lettre1 Then
+                lettres = lettres & lettre1
+                used(j) = True
+                Exit For
+            End If
+        Next j
+    Next i
+    
+    LettresCommunes = lettres
+End Function
